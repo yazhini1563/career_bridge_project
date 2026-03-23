@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>About Us - Career Bridge</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    :root{
+      --green:#198754;
+      --blue:#0d6efd;
+      --orange:#fd7e14;
+      --gray:#f1f3f5;
+      --dark:#343a40;
+    }
+
+    body{
+      font-family:'Segoe UI',sans-serif;
+
+      /* 🔥 FULL PAGE BACKGROUND IMAGE */
+      background:
+        linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)),
+        url("https://images.unsplash.com/photo-1522071820081-009f0129c71c");
+
+      background-size:cover;
+      background-position:center;
+      background-attachment:fixed;
+    }
+
+    .bg-green{ background-color: var(--green) !important; }
+    .text-green{ color: var(--green) !important; }
+    .text-blue{ color: var(--blue) !important; }
+    .text-orange{ color: var(--orange) !important; }
+
+    .card{
+      border:none;
+      border-radius:12px;
+      box-shadow:0 8px 22px rgba(0,0,0,0.2);
+      background:#ffffff;
+    }
+
+    .hero{
+      background:rgba(255,255,255,0.92);
+    }
+
+    section{
+      position:relative;
+    }
+
+    footer{
+      background-color: var(--dark);
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-green">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="index.html">Career Bridge</a>
+  </div>
+</nav>
+
+<!-- HERO ABOUT -->
+<section class="hero py-5">
+  <div class="container text-center">
+    <h1 class="fw-bold text-green">About Career Bridge</h1>
+    <p class="text-muted mt-3">
+      Empowering students and connecting them with the right career opportunities.
+    </p>
+  </div>
+</section>
+
+<!-- ABOUT CONTENT -->
+<section class="py-5">
+  <div class="container">
+    <p class="text-center text-light mb-5">
+      Career Bridge is a career guidance and job portal platform designed to connect
+      students, employers, and administrators in a single integrated system.
+      Our goal is to reduce the gap between education and employment.
+    </p>
+
+    <div class="row text-center g-4">
+      <div class="col-md-4">
+        <div class="card p-4 h-100">
+          <h5 class="text-blue">Our Mission</h5>
+          <p>
+            To guide students towards the right career path through skill development,
+            training, and placement support.
+          </p>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="card p-4 h-100">
+          <h5 class="text-orange">Our Vision</h5>
+          <p>
+            To become a trusted career platform that transforms students into
+            industry-ready professionals.
+          </p>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="card p-4 h-100">
+          <h5 class="text-green">Our Values</h5>
+          <p>
+            Integrity, innovation, continuous learning, and commitment to growth.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section class="py-5 bg-light">
+  <div class="container">
+    <h2 class="text-center text-green mb-4">Why Choose Career Bridge?</h2>
+
+    <div class="row text-center">
+      <div class="col-md-3">
+        <h1 class="text-blue">1000+</h1>
+        <p>Students Guided</p>
+      </div>
+      <div class="col-md-3">
+        <h1 class="text-orange">200+</h1>
+        <p>Hiring Partners</p>
+      </div>
+      <div class="col-md-3">
+        <h1 class="text-green">95%</h1>
+        <p>Placement Support</p>
+      </div>
+      <div class="col-md-3">
+        <h1 class="text-blue">50+</h1>
+        <p>Expert Mentors</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="py-5 bg-green text-white text-center">
+  <div class="container">
+    <h2>Build Your Future With Career Bridge</h2>
+    <p class="mt-2">
+      Start your journey with us and move closer to your dream career.
+    </p>
+    <a href="register.html" class="btn btn-warning mt-3">Join Now</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="text-white text-center p-3">
+  © 2026 Career Bridge | All Rights Reserved
+</footer>
+
+</body>
+</html>

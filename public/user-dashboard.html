@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>User Dashboard - Career Bridge</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    :root {
+      --green: #198754;
+      --blue: #0d6efd;
+      --orange: #fd7e14;
+      --dark: #343a40;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: 'Segoe UI', sans-serif;
+      background:
+        linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)),
+        url("https://images.unsplash.com/photo-1521737604893-d14cc237f11d");
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+    }
+
+    .bg-green {
+      background-color: var(--green) !important;
+    }
+
+    .text-green {
+      color: var(--green) !important;
+    }
+
+    .text-blue {
+      color: var(--blue) !important;
+    }
+
+    .text-orange {
+      color: var(--orange) !important;
+    }
+
+    .card {
+      border: none;
+      border-radius: 12px;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.25);
+      background: #ffffff;
+    }
+
+    .sidebar .list-group-item {
+      border: none;
+      margin-bottom: 6px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .sidebar .list-group-item:hover {
+      background-color: #e7f1ff;
+    }
+
+    .dashboard-box {
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 14px;
+      padding: 20px;
+    }
+
+    footer {
+      background-color: var(--dark);
+    }
+  </style>
+</head>
+
+<body>
+
+  <nav class="navbar navbar-dark bg-green">
+    <div class="container">
+      <span class="navbar-brand fw-bold">User Dashboard</span>
+      <a href="login.html" class="btn btn-danger btn-sm">Logout</a>
+    </div>
+  </nav>
+
+  <div class="container py-4">
+    <div class="dashboard-box">
+      <div class="row">
+
+        <div class="col-md-3 sidebar">
+          <div class="list-group">
+            <a href="edit-profile.html" class="list-group-item list-group-item-action text-blue">Edit Profile</a>
+            <a href="upload-resume.html" class="list-group-item list-group-item-action text-green">Upload Resume</a>
+            <a href="find-job.html" class="list-group-item list-group-item-action text-orange">Find Job</a>
+            <a href="applied-jobs.html" class="list-group-item list-group-item-action">Applied Jobs</a>
+          </div>
+        </div>
+
+        <div class="col-md-9">
+          <h4 class="text-green mb-2">Welcome User 👋</h4>
+          <p class="text-muted">
+            Manage your profile, upload resume, search for jobs, and track your applications.
+          </p>
+
+          <div class="card p-4 mt-4">
+            <h5 class="text-green mb-3">Available Jobs</h5>
+            <div id="jobsContainer"></div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="text-white text-center p-3">
+    © 2026 Career Bridge | User Panel
+  </footer>
+
+  <script>
+
+    async function loadJobs() {
+
+      try {
+
+        const response = await fetch("http://localhost:3000/jobs");
+        const jobs = await response.json();
+
+        const container = document.getElementById("jobsContainer");
+        container.innerHTML = "";
+
+        if (jobs.length === 0) {
+          container.innerHTML = "<p>No jobs available</p>";
+          return;
+        }
+
+        jobs.forEach(job => {
+
+          const jobCard = `
+          <div class="card mb-3 p-3">
+
+            <h5 class="text-blue">${job.title}</h5>
+
+            <p><strong>Company:</strong> ${job.company}</p>
+
+            <p><strong>Location:</strong> ${job.location}</p>
+
+            <p><strong>Salary:</strong> ${job.salary || "Not disclosed"}</p>
+
+            <p>${job.description}</p>
+
+            <small>
+              Posted by: ${job.recruiter_name || "Unknown"}
+            </small>
+
+            <button
+              class="btn btn-success mt-2"
+              onclick="applyJob(${job.id})"
+            >
+              Apply Job
+            </button>
+
+          </div>
+          `;
+
+          container.innerHTML += jobCard;
+
+        });
+
+      } catch {
+
+        document.getElementById("jobsContainer").innerHTML =
+          "Server not reachable";
+
+      }
+
+    }
+
+    loadJobs();
+
+
+    // FIXED USER ID (was 1 → now 33)
+    const user_id = 33;
+
+
+    async function applyJob(jobId) {
+
+      try {
+
+        const response = await fetch(
+          "http://localhost:3000/apply-job",
+          {
+            method: "POST",
+
+            headers: {
+              "Content-Type": "application/json"
+            },
+
+            body: JSON.stringify({
+              user_id: user_id,
+              job_id: jobId
+            })
+
+          }
+        );
+
+        const data = await response.json();
+
+        alert(data.message);
+
+      }
+
+      catch {
+
+        alert("Insert failed ❌");
+
+      }
+
+    }
+
+  </script>
+
+</body>
+
+</html>

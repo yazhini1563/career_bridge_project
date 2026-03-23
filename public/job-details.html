@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Job Details - Career Bridge</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+:root{
+  --green:#198754;
+}
+
+/* 🔥 BACKGROUND IMAGE */
+body{
+  min-height:100vh;
+  font-family:'Segoe UI',sans-serif;
+  background:
+    linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)),
+    url("https://images.unsplash.com/photo-1522071820081-009f0129c71c");
+  background-size:cover;
+  background-position:center;
+  background-attachment:fixed;
+}
+
+.card{
+  border:none;
+  border-radius:12px;
+  box-shadow:0 8px 22px rgba(0,0,0,0.25);
+  background:#ffffff;
+}
+</style>
+</head>
+
+<body>
+
+<nav class="navbar navbar-dark bg-success">
+<div class="container">
+<a href="index.html" class="navbar-brand fw-bold">Career Bridge</a>
+</div>
+</nav>
+
+<div class="container py-5">
+<div class="row">
+
+<!-- JOB DETAILS -->
+<div class="col-md-8">
+<div class="card p-4 mb-4">
+<h3 id="jobTitle" class="text-success"></h3>
+<p id="jobMeta" class="text-muted"></p>
+
+<h5>Job Description</h5>
+<p id="jobDesc"></p>
+
+<h5>Skills Required</h5>
+<ul id="jobSkills"></ul>
+
+<h5>Experience</h5>
+<p id="jobExp"></p>
+
+<h5>Salary</h5>
+<p id="jobSalary"></p>
+
+<button class="btn btn-success mt-3" data-bs-toggle="modal" data-bs-target="#applyModal">
+Apply Now
+</button>
+</div>
+</div>
+
+<!-- COMPANY DETAILS -->
+<div class="col-md-4">
+<div class="card p-4">
+<h5>Company Details</h5>
+<p id="companyDetails"></p>
+</div>
+</div>
+
+</div>
+</div>
+
+<!-- APPLY MODAL -->
+<div class="modal fade" id="applyModal">
+<div class="modal-dialog modal-lg modal-dialog-centered">
+<div class="modal-content">
+
+<div class="modal-header bg-success text-white">
+<h5 class="modal-title">Apply Job</h5>
+<button class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+</div>
+
+<div class="modal-body">
+<form onsubmit="applyJob(event)">
+<input class="form-control mb-3" placeholder="Full Name" required>
+<input type="email" class="form-control mb-3" placeholder="Email" required>
+<input class="form-control mb-3" placeholder="Phone Number" required>
+<input type="file" class="form-control mb-3" required>
+<button class="btn btn-success w-100">Submit Application</button>
+</form>
+</div>
+
+</div>
+</div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+// JOB DATA
+const jobs = {
+frontend:{
+title:"Frontend Developer",
+meta:"TCS · Chennai · Full Time",
+desc:"Develop responsive UI using HTML, CSS and JavaScript.",
+skills:["HTML","CSS","JavaScript","Bootstrap"],
+exp:"0–2 Years",
+salary:"₹4–6 LPA",
+company:"Tata Consultancy Services – IT Services Company"
+},
+backend:{
+title:"Backend Developer",
+meta:"Accenture · Hyderabad",
+desc:"Build scalable backend systems and APIs.",
+skills:["Java","Spring","SQL"],
+exp:"2–5 Years",
+salary:"₹7–10 LPA",
+company:"Accenture – Global IT Consulting Company"
+},
+python:{
+title:"Python Developer",
+meta:"Infosys · Bangalore",
+desc:"Develop Python applications and backend logic.",
+skills:["Python","Django","APIs"],
+exp:"Fresher",
+salary:"₹3–5 LPA",
+company:"Infosys – IT & Consulting Services"
+},
+data:{
+title:"Data Analyst",
+meta:"Wipro · Remote",
+desc:"Analyze data and generate insights for business.",
+skills:["Python","Excel","Power BI"],
+exp:"1–3 Years",
+salary:"₹5–8 LPA",
+company:"Wipro – Technology Services"
+},
+uiux:{
+title:"UI/UX Designer",
+meta:"Zoho · Chennai",
+desc:"Design intuitive user interfaces and experiences.",
+skills:["Figma","UX","Wireframes"],
+exp:"1–4 Years",
+salary:"₹6–9 LPA",
+company:"Zoho – Software Product Company"
+},
+qa:{
+title:"QA Tester",
+meta:"Cognizant · Pune",
+desc:"Test applications and ensure quality standards.",
+skills:["Manual Testing","Automation"],
+exp:"0–2 Years",
+salary:"₹3–4 LPA",
+company:"Cognizant – IT Services"
+}
+};
+
+// LOAD JOB
+const params = new URLSearchParams(window.location.search);
+const jobKey = params.get("job");
+const job = jobs[jobKey];
+
+document.getElementById("jobTitle").innerText = job.title;
+document.getElementById("jobMeta").innerText = job.meta;
+document.getElementById("jobDesc").innerText = job.desc;
+document.getElementById("jobExp").innerText = job.exp;
+document.getElementById("jobSalary").innerText = job.salary;
+document.getElementById("companyDetails").innerText = job.company;
+
+job.skills.forEach(skill=>{
+let li=document.createElement("li");
+li.innerText=skill;
+document.getElementById("jobSkills").appendChild(li);
+});
+
+function applyJob(e){
+e.preventDefault();
+alert("✅ Job Application Submitted Successfully!");
+window.location.href="index.html";
+}
+</script>
+
+</body>
+</html>

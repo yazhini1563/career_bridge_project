@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Career Bridge</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    :root {
+      --green: #198754;
+      --blue: #0d6efd;
+      --orange: #fd7e14;
+      --gray: #f1f3f5;
+      --dark: #343a40;
+    }
+
+    body {
+      background: var(--gray);
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    .bg-green {
+      background: var(--green) !important;
+    }
+
+    .text-green {
+      color: var(--green) !important;
+    }
+
+    .text-blue {
+      color: var(--blue) !important;
+    }
+
+    .text-orange {
+      color: var(--orange) !important;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #e6f4ea, #e7f1ff);
+    }
+
+    .card {
+      border: none;
+      border-radius: 12px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-green fixed-top">
+    <div class="container">
+      <a class="navbar-brand fw-bold">Career Bridge</a>
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item">
+          <a class="nav-link" href="about.html">About Us</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="employer-dashboard.html">Employer</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="user-dashboard.html">User</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="admin-dashboard.html">Admin</a>
+        </li>
+
+        <li class="nav-item"><a class="nav-link" href="login.html">Login</a></li>
+        <li class="nav-item"><a class="nav-link" href="register.html">Register</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero pt-5 mt-5">
+    <div class="container py-5 text-center">
+      <h1 class="fw-bold text-green">Career Bridge – One Platform for Your Entire Career</h1>
+      <p class="fs-5 text-muted">
+        Find jobs, internships, courses, career guidance, placement support,
+        mock interviews, resume services and verified companies – all in one place.
+      </p>
+
+      <div class="row justify-content-center mt-4">
+        <div class="col-md-3">
+          <input class="form-control" id="searchJob" placeholder="Job / Skill / Company">
+        </div>
+
+        <div class="col-md-3">
+          <input class="form-control" id="searchLocation" placeholder="Location">
+        </div>
+
+        <div class="col-md-2">
+          <button class="btn btn-success w-100" onclick="searchJobs()">
+            Search
+          </button>
+        </div>
+      </div><br />
+
+      <!-- PLATFORM STATS -->
+      <section class="py-5 bg-light text-center">
+        <div class="container">
+          <div class="row">
+            <div class="col-md-3">
+              <h1 class="text-blue">15,000+</h1>
+              <p>Live Jobs</p>
+            </div>
+            <div class="col-md-3">
+              <h1 class="text-green">8,000+</h1>
+              <p>Internships</p>
+            </div>
+            <div class="col-md-3">
+              <h1 class="text-orange">3,500+</h1>
+              <p>Companies</p>
+            </div>
+            <div class="col-md-3">
+              <h1 class="text-blue">99%</h1>
+              <p>Success Rate</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- JOBS -->
+      <section class="py-5">
+        <div class="container">
+          <h2 class="text-center text-blue mb-5">Latest & Featured Jobs</h2>
+          <div class="row g-4">
+            <div class="row g-4">
+
+              <div class="col-md-4">
+                <div class="card p-4 h-100">
+                  <h5>Frontend Developer</h5>
+                  <p class="text-muted">TCS · Chennai</p>
+                  <p class="small">
+                    Develop responsive web interfaces using HTML, CSS and JavaScript
+                    with cross-browser compatibility.
+                  </p>
+                  <ul class="small">
+                    <li>0–2 Years</li>
+                    <li>₹4–6 LPA</li>
+                  </ul>
+                  <a href="job-details.html?job=frontend" class="btn btn-success btn-sm">View Job</a>
+                </div>
+              </div>
+
+              <div class="col-md-4">
+                <div class="card p-4 h-100">
+                  <h5>Backend Developer</h5>
+                  <p class="text-muted">Accenture · Hyderabad</p>
+                  <p class="small">
+                    Design scalable backend services and APIs for enterprise applications.
+                  </p>
+                  <ul class="small">
+                    <li>2–5 Years</li>
+                    <li>₹7–10 LPA</li>
+                  </ul>
+                  <a href="job-details.html?job=frontend" class="btn btn-success btn-sm">View Job</a>
+                </div>
+              </div>
+
+              <div class="col-md-4">
+                <div class="card p-4 h-100">
+                  <h5>Python Developer</h5>
+                  <p class="text-muted">Infosys · Bangalore</p>
+                  <p class="small">
+                    Develop Python applications and handle backend logic and data processing.
+                  </p>
+                  <ul class="small">
+                    <li>Fresher</li>
+                    <li>₹3–5 LPA</li>
+                  </ul>
+                  <a href="job-details.html?job=backend" class="btn btn-success btn-sm">View Job</a>
+                </div>
+              </div>
+
+              <div class="col-md-4">
+                <div class="card p-4 h-100">
+                  <h5>Data Analyst</h5>
+                  <p class="text-muted">Wipro · Remote</p>
+                  <p class="small">
+                    Analyze datasets and create reports to support business decisions.
+                  </p>
+                  <ul class="small">
+                    <li>1–3 Years</li>
+                    <li>₹5–8 LPA</li>
+                  </ul>
+                  <a href="job-details.html?job=frontend" class="btn btn-success btn-sm">View Job</a>
+                </div>
+              </div>
+
+              <div class="col-md-4">
+                <div class="card p-4 h-100">
+                  <h5>UI/UX Designer</h5>
+                  <p class="text-muted">Zoho · Chennai</p>
+                  <p class="small">
+                    Design intuitive user experiences and improve product usability.
+                  </p>
+                  <ul class="small">
+                    <li>1–4 Years</li>
+                    <li>₹6–9 LPA</li>
+                  </ul>
+                  <a href="job-details.html?job=python" class="btn btn-success btn-sm">View Job</a>
+                </div>
+              </div>
+
+              <div class="col-md-4">
+                <div class="card p-4 h-100">
+                  <h5>QA Tester</h5>
+                  <p class="text-muted">Cognizant · Pune</p>
+                  <p class="small">
+                    Perform manual and automation testing to ensure software quality.
+                  </p>
+                  <ul class="small">
+                    <li>0–2 Years</li>
+                    <li>₹3–4 LPA</li>
+                  </ul>
+                  <a href="job-details.html?job=data" class="btn btn-success btn-sm">View Job</a>
+                </div>
+              </div>
+
+            </div>
+          </div>
+      </section>
+
+      <!-- INTERNSHIPS -->
+      <section class="py-5 bg-light">
+        <div class="container">
+          <h2 class="text-center text-green mb-4">Internships & Training Programs</h2>
+
+          <div class="row g-4">
+
+            <div class="col-md-3 col-sm-6">
+              <a href="internship-details.html?course=web" class="text-decoration-none text-dark">
+                <div class="card p-3 h-100">
+                  <strong>Web Development</strong>
+                  <p class="small">Hands-on frontend projects and live practice.</p>
+                </div>
+              </a>
+            </div>
+
+            <div class="col-md-3 col-sm-6">
+              <a href="internship-details.html?course=python" class="text-decoration-none text-dark">
+                <div class="card p-3 h-100">
+                  <strong>Python</strong>
+                  <p class="small">Core Python with backend fundamentals.</p>
+                </div>
+              </a>
+            </div>
+
+            <div class="col-md-3 col-sm-6">
+              <a href="internship-details.html?course=datascience" class="text-decoration-none text-dark">
+                <div class="card p-3 h-100">
+                  <strong>Data Science</strong>
+                  <p class="small">Data analysis, visualization and ML basics.</p>
+                </div>
+              </a>
+            </div>
+
+            <div class="col-md-3 col-sm-6">
+              <a href="internship-details.html?course=ai-ml" class="text-decoration-none text-dark">
+                <div class="card p-3 h-100">
+                  <strong>AI & ML</strong>
+                  <p class="small">Introduction to artificial intelligence models.</p>
+                </div>
+              </a>
+            </div>
+
+            <div class="col-md-3 col-sm-6">
+              <a href="internship-details.html?course=digitalmarketing" class="text-decoration-none text-dark">
+                <div class="card p-3 h-100">
+                  <strong>Digital Marketing</strong>
+                  <p class="small">SEO, SEM and social media campaigns.</p>
+                </div>
+              </a>
+            </div>
+
+            <div class="col-md-3 col-sm-6">
+              <a href="internship-details.html?course=hr" class="text-decoration-none text-dark">
+                <div class="card p-3 h-100">
+                  <strong>HR</strong>
+                  <p class="small">Recruitment and HR management exposure.</p>
+                </div>
+              </a>
+            </div>
+
+            <div class="col-md-3 col-sm-6">
+              <a href="internship-details.html?course=finance" class="text-decoration-none text-dark">
+                <div class="card p-3 h-100">
+                  <strong>Finance</strong>
+                  <p class="small">Accounting and financial analysis basics.</p>
+                </div>
+              </a>
+            </div>
+
+            <div class="col-md-3 col-sm-6">
+              <a href="internship-details.html?course=uiux" class="text-decoration-none text-dark">
+                <div class="card p-3 h-100">
+                  <strong>UI/UX</strong>
+                  <p class="small">Design principles and wireframing tools.</p>
+                </div>
+              </a>
+            </div>
+
+            <div class="col-md-3 col-sm-6">
+              <a href="internship-details.html?course=cloud" class="text-decoration-none text-dark">
+                <div class="card p-3 h-100">
+                  <strong>Cloud</strong>
+                  <p class="small">AWS & Azure fundamentals.</p>
+                </div>
+              </a>
+            </div>
+
+            <div class="col-md-3 col-sm-6">
+              <a href="internship-details.html?course=cybersecurity" class="text-decoration-none text-dark">
+                <div class="card p-3 h-100">
+                  <strong>Cyber Security</strong>
+                  <p class="small">Security threats and protection techniques.</p>
+                </div>
+              </a>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- COURSES -->
+      <section class="py-5 bg-light">
+        <div class="container">
+          <h2 class="text-center text-blue mb-4">Skill Development Courses</h2>
+
+          <div class="row g-4">
+
+            <div class="col-md-4 col-sm-6">
+              <a href="course-details.html?course=fullstack" class="text-decoration-none text-dark d-block h-100">
+                <div class="card p-3 h-100">
+                  <strong>Full Stack Development</strong>
+                  <p class="small">
+                    Frontend, backend, databases and deployment with real projects.
+                  </p>
+                </div>
+              </a>
+            </div>
+
+            <div class="col-md-4 col-sm-6">
+              <a href="course-details.html?course=datascience" class="text-decoration-none text-dark d-block h-100">
+                <div class="card p-3 h-100">
+                  <strong>Data Science & AI</strong>
+                  <p class="small">
+                    Machine learning, analytics and real-world datasets.
+                  </p>
+                </div>
+              </a>
+            </div>
+
+            <div class="col-md-4 col-sm-6">
+              <a href="course-details.html?course=cyber" class="text-decoration-none text-dark d-block h-100">
+                <div class="card p-3 h-100">
+                  <strong>Cyber Security</strong>
+                  <p class="small">
+                    Ethical hacking, network security and cyber laws.
+                  </p>
+                </div>
+              </a>
+            </div>
+
+            <div class="col-md-4 col-sm-6">
+              <a href="course-details.html?course=cloud" class="text-decoration-none text-dark d-block h-100">
+                <div class="card p-3 h-100">
+                  <strong>Cloud Computing</strong>
+                  <p class="small">
+                    AWS, Azure cloud services and deployment strategies.
+                  </p>
+                </div>
+              </a>
+            </div>
+
+            <div class="col-md-4 col-sm-6">
+              <a href="course-details.html?course=devops" class="text-decoration-none text-dark d-block h-100">
+                <div class="card p-3 h-100">
+                  <strong>DevOps Engineering</strong>
+                  <p class="small">
+                    CI/CD pipelines, Docker, Kubernetes and automation.
+                  </p>
+                </div>
+              </a>
+            </div>
+
+            <div class="col-md-4 col-sm-6">
+              <a href="course-details.html?course=marketing" class="text-decoration-none text-dark d-block h-100">
+                <div class="card p-3 h-100">
+                  <strong>Digital Marketing</strong>
+                  <p class="small">
+                    SEO, SEM, social media and analytics tools.
+                  </p>
+                </div>
+              </a>
+            </div>
+
+          </div>
+        </div>
+      </section>
+      <!-- WHY STUDENTS CHOOSE CAREER BRIDGE -->
+      <section class="py-5">
+        <div class="container">
+          <h2 class="text-center text-success mb-4">
+            Why Students Choose Career Bridge
+          </h2>
+
+          <div class="row g-4 text-center">
+
+            <div class="col-md-4">
+              <div class="card p-4 h-100" style="cursor:pointer" onclick="openWhy('verified')">
+                <h5>Verified Opportunities</h5>
+                <p class="small">100% verified jobs & internships</p>
+              </div>
+            </div>
+
+            <div class="col-md-4">
+              <div class="card p-4 h-100" style="cursor:pointer" onclick="openWhy('support')">
+                <h5>End-to-End Support</h5>
+                <p class="small">Support till placement</p>
+              </div>
+            </div>
+
+            <div class="col-md-4">
+              <div class="card p-4 h-100" style="cursor:pointer" onclick="openWhy('industry')">
+                <h5>Industry-Focused Learning</h5>
+                <p class="small">Real industry skills</p>
+              </div>
+            </div>
+
+            <div class="col-md-4">
+              <div class="card p-4 h-100" style="cursor:pointer" onclick="openWhy('placement')">
+                <h5>Placement Support</h5>
+                <p class="small">Job referrals & interviews</p>
+              </div>
+            </div>
+
+            <div class="col-md-4">
+              <div class="card p-4 h-100" style="cursor:pointer" onclick="openWhy('internship')">
+                <h5>Internship Experience</h5>
+                <p class="small">Hands-on real projects</p>
+              </div>
+            </div>
+
+            <div class="col-md-4">
+              <div class="card p-4 h-100" style="cursor:pointer" onclick="openWhy('mentor')">
+                <h5>Expert Mentors</h5>
+                <p class="small">Industry professionals</p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- WHY MODAL -->
+      <div class="modal fade" id="whyModal" tabindex="-1">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+          <div class="modal-content">
+            <div class="modal-header bg-success text-white">
+              <h5 class="modal-title" id="whyTitle"></h5>
+              <button class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body" id="whyBody"></div>
+          </div>
+        </div>
+      </div>
+
+      <script>
+        function openWhy(type) {
+          const data = {
+            verified: {
+              title: "Verified Opportunities",
+              body: "All jobs, internships and companies are verified to ensure students apply safely and confidently."
+            },
+            support: {
+              title: "End-to-End Support",
+              body: "Career guidance, skill training, resume building, mock interviews and placement assistance."
+            },
+            industry: {
+              title: "Industry-Focused Learning",
+              body: "Courses designed based on current industry needs with practical exposure."
+            },
+            placement: {
+              title: "Placement Support",
+              body: "Dedicated placement team providing interview calls and job referrals."
+            },
+            internship: {
+              title: "Internship Experience",
+              body: "Hands-on internships with real-time projects and industry exposure."
+            },
+            mentor: {
+              title: "Expert Mentors",
+              body: "Learn from experienced professionals with real-world industry knowledge."
+            }
+          };
+
+          document.getElementById("whyTitle").innerText = data[type].title;
+          document.getElementById("whyBody").innerText = data[type].body;
+
+          new bootstrap.Modal(document.getElementById("whyModal")).show();
+        }
+      </script>
+      <!-- STUDENT REVIEWS -->
+      <section class="py-5">
+        <div class="container">
+          <h2 class="text-center text-primary mb-4">Student Reviews</h2>
+
+          <div class="row g-4">
+
+            <div class="col-md-3">
+              <div class="card p-3 h-100" style="cursor:pointer" onclick="openReview('Arun',
+          'Career Bridge helped me get my first job confidently through proper guidance.')">
+                Career Bridge helped me get my first job – Arun
+              </div>
+            </div>
+
+            <div class="col-md-3">
+
+              <div class="card p-3 h-100" style="cursor:pointer" onclick="openReview('Priya',
+          'Internships gave me real industry exposure and improved my skills.')">
+                Internships gave real exposure – Priya
+              </div>
+            </div>
+
+            <div class="col-md-3">
+              <div class="card p-3 h-100" style="cursor:pointer" onclick="openReview('Karthik',
+          'Mock interviews helped me overcome fear and attend interviews confidently.')">
+                Mock interviews improved skills – Karthik
+              </div>
+            </div>
+
+            <div class="col-md-3">
+              <div class="card p-3 h-100" style="cursor:pointer" onclick="openReview('Sneha',
+          'Career guidance sessions helped me choose the right career path.')">
+                Career guidance was helpful – Sneha
+              </div>
+            </div>
+
+            <div class="col-md-3">
+              <div class="card p-3 h-100" style="cursor:pointer" onclick="openReview('Rohit',
+          'Courses are well structured and very easy to understand.')">
+                Well structured courses – Rohit
+              </div>
+            </div>
+
+            <div class="col-md-3">
+              <div class="card p-3 h-100" style="cursor:pointer" onclick="openReview('Divya',
+          'From training to placement, full support was provided.')">
+                Full support till placement – Divya
+              </div>
+            </div>
+
+            <div class="col-md-3">
+              <div class="card p-3 h-100" style="cursor:pointer" onclick="openReview('Manoj',
+          'Resume building and interview prep helped me crack interviews.')">
+                Resume & interview prep – Manoj
+              </div>
+            </div>
+
+            <div class="col-md-3">
+              <div class="card p-3 h-100" style="cursor:pointer" onclick="openReview('Anitha',
+          'Verified jobs and internships made the platform trustworthy.')">
+                Verified opportunities – Anitha
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- REVIEW MODAL -->
+      <div class="modal fade" id="reviewModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+          <div class="modal-content">
+
+            <div class="modal-header bg-success text-white">
+              <h5 class="modal-title" id="reviewName"></h5>
+              <button class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+
+            <div class="modal-body" id="reviewText"></div>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- REQUIRED BOOTSTRAP JS -->
+      <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+      <script>
+        function openReview(name, text) {
+          document.getElementById("reviewName").innerText = name;
+          document.getElementById("reviewText").innerText = text;
+          new bootstrap.Modal(document.getElementById("reviewModal")).show();
+        }
+      </script>
+
+      <!-- SPECIAL OFFERS -->
+      <section class="py-5 bg-light">
+        <div class="container">
+          <h2 class="text-center text-orange mb-4">Special Offers</h2>
+
+          <div class="row g-4">
+
+            <div class="col-md-3">
+              <div class="card p-3 h-100 text-center" style="cursor:pointer" onclick="openOffer('50% Course Discount',
+          'Get flat 50% discount on all skill development courses for a limited time.')">
+                50% Course Discount
+              </div>
+            </div>
+
+            <div class="col-md-3">
+              <div class="card p-3 h-100 text-center" style="cursor:pointer" onclick="openOffer('Free Resume Review',
+          'Get your resume reviewed by industry experts absolutely free.')">
+                Free Resume Review
+              </div>
+            </div>
+
+            <div class="col-md-3">
+              <div class="card p-3 h-100 text-center" style="cursor:pointer" onclick="openOffer('Free Mock Interview',
+          'Attend one free mock interview session with expert feedback.')">
+                Free Mock Interview
+              </div>
+            </div>
+
+            <div class="col-md-3">
+              <div class="card p-3 h-100 text-center" style="cursor:pointer" onclick="openOffer('Internship Certificate',
+          'Receive a verified internship completion certificate at no extra cost.')">
+                Internship Certificate
+              </div>
+            </div>
+
+            <div class="col-md-3">
+              <div class="card p-3 h-100 text-center" style="cursor:pointer" onclick="openOffer('Placement Priority',
+          'Get priority placement support and faster interview calls.')">
+                Placement Priority
+              </div>
+            </div>
+
+            <div class="col-md-3">
+              <div class="card p-3 h-100 text-center" style="cursor:pointer" onclick="openOffer('Free Career Counseling',
+          'One-on-one career guidance session with expert mentors.')">
+                Free Career Counseling
+              </div>
+            </div>
+
+            <div class="col-md-3">
+              <div class="card p-3 h-100 text-center" style="cursor:pointer" onclick="openOffer('Live Webinars',
+          'Access free live career and technology webinars.')">
+                Free Live Webinars
+              </div>
+            </div>
+
+            <div class="col-md-3">
+              <div class="card p-3 h-100 text-center" style="cursor:pointer" onclick="openOffer('Early Bird Offer',
+          'Extra benefits and discounts for early registrations.')">
+                Early Bird Offer
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- OFFER MODAL -->
+      <div class="modal fade" id="offerModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+          <div class="modal-content">
+
+            <div class="modal-header bg-warning">
+              <h5 class="modal-title" id="offerTitle"></h5>
+              <button class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+
+            <div class="modal-body" id="offerBody"></div>
+
+          </div>
+        </div>
+      </div>
+
+      <script>
+        function openOffer(title, body) {
+          document.getElementById("offerTitle").innerText = title;
+          document.getElementById("offerBody").innerText = body;
+          new bootstrap.Modal(document.getElementById("offerModal")).show();
+        }
+      </script>
+
+
+      <!-- CTA -->
+      <section class="py-5 bg-green text-white text-center">
+        <h2>Start Your Career Journey with Career Bridge</h2>
+        <p>Jobs • Internships • Courses • Guidance • Placement</p>
+        <a href="register.html" class="btn btn-warning">Register Now</a>
+      </section>
+
+      <footer class="bg-dark text-white text-center p-3">
+        © 2026 Career Bridge | All Rights Reserved
+      </footer>
+      <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+
+
+      <script>
+        function searchJobs() {
+          let jobInput =
+            document.getElementById("searchJob").value.toLowerCase();
+          let locationInput =
+            document.getElementById("searchLocation").value.toLowerCase();
+
+          let jobs = document.querySelectorAll(".job-card");
+
+          jobs.forEach(job => {
+            let title = job.getAttribute("data-title");
+            let location = job.getAttribute("data-location");
+
+            if (
+              title.includes(jobInput) &&
+              location.includes(locationInput)
+            ) {
+              job.style.display = "block";
+            } else {
+              job.style.display = "none";
+            }
+          });
+        }
+      </script>
+
+
+</body>
+
+</html>

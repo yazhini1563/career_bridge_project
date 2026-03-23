@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <title>My Applied Jobs</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body class="bg-light">
+
+  <div class="container mt-5">
+    <div class="card p-4">
+      <h4>My Applied Jobs</h4>
+
+      <div id="applicationsContainer"></div>
+
+    </div>
+  </div>
+
+  <script>
+
+    const user_id = 33; // change if needed
+
+    async function loadApplications() {
+
+      try {
+
+        const response = await fetch(
+          "http://localhost:3000/my-applications?user_id=" + user_id
+        );
+
+        const apps = await response.json();
+
+        console.log("Applications:", apps); // Debug
+
+        const container = document.getElementById("applicationsContainer");
+        container.innerHTML = "";
+
+        if (!apps || apps.length === 0) {
+          container.innerHTML = "<p>No applications yet.</p>";
+          return;
+        }
+
+        apps.forEach(app => {
+
+          container.innerHTML += `
+            <div class="card mb-3 p-3">
+              <h5>${app.title}</h5>
+              <p><strong>Company:</strong> ${app.company}</p>
+              <p><strong>Location:</strong> ${app.location}</p>
+              <p><strong>Status:</strong> 
+                <span class="badge bg-primary">${app.status}</span>
+              </p>
+              <small class="text-muted">
+                Applied on: ${new Date(app.applied_at).toLocaleString()}
+              </small>
+            </div>
+          `;
+        });
+
+      } catch (error) {
+        document.getElementById("applicationsContainer").innerHTML =
+          "<p>Server not reachable ❌</p>";
+      }
+
+    }
+
+    loadApplications();
+
+  </script>
+
+</body>
+
+</html>

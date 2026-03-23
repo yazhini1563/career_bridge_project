@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Employer Dashboard - Career Bridge</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    :root {
+      --green: #198754;
+      --blue: #0d6efd;
+      --orange: #fd7e14;
+      --gray: #f1f3f5;
+      --dark: #343a40;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: 'Segoe UI', sans-serif;
+      background:
+        linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.55)),
+        url("https://images.unsplash.com/photo-1521737604893-d14cc237f11d");
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+    }
+
+    .bg-green {
+      background-color: var(--green) !important;
+    }
+
+    .text-green {
+      color: var(--green) !important;
+    }
+
+    .text-blue {
+      color: var(--blue) !important;
+    }
+
+    .text-orange {
+      color: var(--orange) !important;
+    }
+
+    .sidebar .list-group-item {
+      border: none;
+      margin-bottom: 6px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .sidebar .list-group-item:hover {
+      background-color: #e7f1ff;
+    }
+
+    .card {
+      border: none;
+      border-radius: 12px;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.25);
+      background: #ffffff;
+    }
+
+    footer {
+      background-color: var(--dark);
+    }
+  </style>
+</head>
+
+<body>
+
+  <nav class="navbar navbar-dark bg-green">
+    <div class="container">
+      <span class="navbar-brand fw-bold">Employer Dashboard</span>
+      <a href="login.html" class="btn btn-danger btn-sm">Logout</a>
+    </div>
+  </nav>
+
+  <div class="container py-4">
+    <div class="row">
+
+      <div class="col-md-3 sidebar">
+        <div class="list-group">
+          <a class="list-group-item list-group-item-action text-blue" onclick="showSection('postSection')">Post Job</a>
+          <a class="list-group-item list-group-item-action text-green" onclick="showSection('applicantSection')">View
+            Applicants</a>
+          <a class="list-group-item list-group-item-action text-orange" onclick="showSection('editSection')">Edit
+            Jobs</a>
+        </div>
+      </div>
+
+      <div class="col-md-9">
+        <h4 class="text-white mb-2">Welcome Employer 👔</h4>
+        <p class="text-light">
+          Manage job postings, review applicants, and update job details from here.
+        </p>
+
+        <!-- 🔥 POST JOB FORM -->
+        <div id="postSection" class="card p-4 mt-4">
+          <h5 class="text-green mb-3">Post New Job</h5>
+
+          <form onsubmit="event.preventDefault(); postJob();">
+            <input id="title" class="form-control mb-3" placeholder="Job Title" required>
+            <input id="company" class="form-control mb-3" placeholder="Company Name" required>
+            <input id="location" class="form-control mb-3" placeholder="Location" required>
+            <input id="salary" class="form-control mb-3" placeholder="Salary">
+            <textarea id="description" class="form-control mb-3" placeholder="Job Description" required></textarea>
+
+            <button class="btn btn-success w-100">Post Job</button>
+          </form>
+
+          <div id="jobMsg" class="text-center mt-2 text-success"></div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+  <!-- VIEW APPLICANTS SECTION -->
+  <div id="applicantSection" class="card p-4 mt-4" style="display:none;">
+    <h5 class="text-green mb-3">Applicants List</h5>
+    <div id="applicantList">Loading...</div>
+  </div>
+
+  <!-- EDIT JOB SECTION -->
+  <div id="editSection" class="card p-4 mt-4" style="display:none;">
+    <h5 class="text-green mb-3">Edit Your Jobs</h5>
+    <div id="jobList">Loading...</div>
+  </div>
+
+  <footer class="text-white text-center p-3">
+    © 2026 Career Bridge | Employer Panel
+  </footer>
+
+  <script>
+    async function postJob() {
+
+      const title = document.getElementById("title").value;
+      const company = document.getElementById("company").value;
+      const location = document.getElementById("location").value;
+      const salary = document.getElementById("salary").value;
+      const description = document.getElementById("description").value;
+
+      const recruiter_id = 33; // temporary static (later dynamic login storage)
+
+      try {
+        const response = await fetch("http://localhost:3000/add-job", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({
+            title,
+            company,
+            location,
+            salary,
+            description,
+            recruiter_id
+          })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+          alert(data.message);
+          return;
+        }
+
+        document.getElementById("jobMsg").innerText = data.message;
+
+        document.getElementById("title").value = "";
+        document.getElementById("company").value = "";
+        document.getElementById("location").value = "";
+        document.getElementById("salary").value = "";
+        document.getElementById("description").value = "";
+
+      } catch (err) {
+        alert("Server not reachable");
+      }
+    }
+  </script>
+  <script>
+
+    function showSection(sectionId) {
+
+      document.getElementById("postSection").style.display = "none";
+      document.getElementById("applicantSection").style.display = "none";
+      document.getElementById("editSection").style.display = "none";
+
+      document.getElementById(sectionId).style.display = "block";
+
+      if (sectionId === "editSection") loadJobs();
+      if (sectionId === "applicantSection") loadApplicants();
+    }
+
+    /* LOAD JOBS FOR EDIT */
+    async function loadJobs() {
+      const res = await fetch("/jobs");
+      const jobs = await res.json();
+
+      let html = "";
+
+      jobs.forEach(job => {
+        html += `
+      <div class="border p-2 mb-3">
+        <input class="form-control mb-1" value="${job.title}" id="t${job.id}">
+        <input class="form-control mb-1" value="${job.company}" id="c${job.id}">
+        <input class="form-control mb-1" value="${job.location}" id="l${job.id}">
+        <input class="form-control mb-1" value="${job.salary}" id="s${job.id}">
+        <textarea class="form-control mb-2" id="d${job.id}">${job.description}</textarea>
+
+        <button class="btn btn-primary btn-sm" onclick="updateJob(${job.id})">Update</button>
+        <button class="btn btn-danger btn-sm" onclick="deleteJob(${job.id})">Delete</button>
+      </div>
+    `;
+      });
+
+      document.getElementById("jobList").innerHTML = html;
+    }
+
+    /* UPDATE JOB */
+    async function updateJob(id) {
+      await fetch("/update-job/" + id, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          title: document.getElementById("t" + id).value,
+          company: document.getElementById("c" + id).value,
+          location: document.getElementById("l" + id).value,
+          salary: document.getElementById("s" + id).value,
+          description: document.getElementById("d" + id).value
+        })
+      });
+
+      alert("Job Updated ✅");
+    }
+
+    /* DELETE JOB */
+    async function deleteJob(id) {
+      await fetch("/delete-job/" + id, { method: "DELETE" });
+      loadJobs();
+    }
+
+    /* LOAD APPLICANTS */
+    async function loadApplicants() {
+      const res = await fetch("/employer-applicants?recruiter_id=33");
+      const applicants = await res.json();
+
+      if (applicants.length === 0) {
+        document.getElementById("applicantList").innerHTML =
+          "<p>No applicants yet.</p>";
+        return;
+      }
+
+      let html = `<table class="table table-bordered">
+                <tr>
+                  <th>Name</th>
+                  <th>Email</th>
+                  <th>Job Title</th>
+                  <th>Status</th>
+                </tr>`;
+
+      applicants.forEach(app => {
+        html += `
+      <tr>
+        <td>${app.name}</td>
+        <td>${app.email}</td>
+        <td>${app.title}</td>
+        <td>${app.status}</td>
+      </tr>
+    `;
+      });
+
+      html += "</table>";
+
+      document.getElementById("applicantList").innerHTML = html;
+    }
+
+  </script>
+
+</body>
+
+</html>

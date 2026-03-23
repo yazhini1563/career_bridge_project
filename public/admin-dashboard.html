@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Admin Dashboard - Career Bridge</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    :root {
+      --green: #198754;
+      --blue: #0d6efd;
+      --orange: #fd7e14;
+      --gray: #f1f3f5;
+      --dark: #343a40;
+    }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+
+      /* 🔥 BACKGROUND IMAGE */
+      background:
+        linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)),
+        url("https://images.unsplash.com/photo-1551434678-e076c223a692");
+
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+    }
+
+    .bg-green {
+      background-color: var(--green) !important;
+    }
+
+    .text-green {
+      color: var(--green) !important;
+    }
+
+    .text-blue {
+      color: var(--blue) !important;
+    }
+
+    .text-orange {
+      color: var(--orange) !important;
+    }
+
+    .sidebar .list-group-item {
+      border: none;
+      margin-bottom: 6px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .sidebar .list-group-item:hover {
+      background-color: #e7f1ff;
+    }
+
+    .card {
+      border: none;
+      border-radius: 12px;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.2);
+      background: #ffffff;
+    }
+
+    footer {
+      background-color: var(--dark);
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-dark bg-green">
+    <div class="container">
+      <span class="navbar-brand fw-bold">Admin Dashboard</span>
+      <a href="login.html" class="btn btn-danger btn-sm">Logout</a>
+    </div>
+  </nav>
+
+  <!-- DASHBOARD -->
+  <div class="container py-4">
+    <div class="row">
+
+      <!-- SIDEBAR -->
+      <div class="col-md-3 sidebar">
+        <div class="list-group">
+          <a class="list-group-item list-group-item-action text-green" onclick="loadEmployers()">View Employers</a>
+          <a class="list-group-item list-group-item-action text-orange" onclick="loadJobs()">Manage Jobs</a>
+          <a class="list-group-item list-group-item-action" onclick="loadReport()">System Reports</a>
+        </div>
+      </div>
+
+      <!-- MAIN CONTENT -->
+      <div class="col-md-9">
+        <h4 class="mb-3 text-white">Welcome Admin 🔐</h4>
+        <p class="text-light">
+          The admin has complete control over users, employers, job postings,
+          and overall system activities.
+        </p>
+
+        <!-- STAT CARDS -->
+        <div class="row">
+
+          <div class="col-md-4 mb-3">
+            <div class="card p-4 text-center">
+              <h5 class="text-blue">Total Users</h5>
+              <h2 class="fw-bold text-blue">120</h2>
+            </div>
+          </div>
+
+          <div class="col-md-4 mb-3">
+            <div class="card p-4 text-center">
+              <h5 class="text-green">Total Employers</h5>
+              <h2 class="fw-bold text-green">45</h2>
+            </div>
+          </div>
+
+          <div class="col-md-4 mb-3">
+            <div class="card p-4 text-center">
+              <h5 class="text-orange">Active Jobs</h5>
+              <h2 class="fw-bold text-orange">78</h2>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- TABLE -->
+        <div class="card p-4 mt-4">
+          <h5 class="text-green mb-3">Recent Users</h5>
+          <table class="table table-bordered">
+            <tr class="table-light">
+              <th>Name</th>
+              <th>Email</th>
+              <th>Status</th>
+            </tr>
+            <tr>
+              <td>yazh</td>
+              <td>yazh@gmail.com</td>
+              <td class="text-success">Active</td>
+            </tr>
+            <tr>
+              <td>Agilesh</td>
+              <td>agilesh123@gmail.com</td>
+              <td class="text-success">Active</td>
+            </tr>
+          </table>
+        </div>
+
+      </div>
+    </div>
+  </div>
+  <div class="card p-4 mt-4" id="adminResultArea" style="display:none;"></div>
+  <!-- FOOTER -->
+  <footer class="text-white text-center p-3">
+    © 2026 Career Bridge | Admin Panel
+  </footer>
+
+
+  <footer class="text-white text-center p-3">
+    © 2026 Career Bridge | Admin Panel
+  </footer>
+
+  <script>
+
+    async function loadEmployers() {
+
+      const container = document.getElementById("adminResultArea");
+      container.style.display = "block";
+
+      try {
+
+        const response = await fetch("http://localhost:3000/admin/employers");
+        const employers = await response.json();
+
+        if (!employers || employers.length === 0) {
+          container.innerHTML = "<h5>No Employers Found</h5>";
+          return;
+        }
+
+        container.innerHTML = `
+      <h5>Employers List</h5>
+      <table class="table table-bordered">
+        <tr>
+          <th>ID</th>
+          <th>Name</th>
+          <th>Email</th>
+        </tr>
+        ${employers.map(emp => `
+          <tr>
+            <td>${emp.id}</td>
+            <td>${emp.name}</td>
+            <td>${emp.email}</td>
+          </tr>
+        `).join("")}
+      </table>
+    `;
+
+      } catch (err) {
+        container.innerHTML = "<h5>Server Error ❌</h5>";
+      }
+
+    }
+    async function loadJobs() {
+
+      const container = document.getElementById("adminResultArea");
+      container.style.display = "block";
+
+      try {
+
+        const response = await fetch("http://localhost:3000/admin/jobs");
+        const jobs = await response.json();
+
+        if (!jobs || jobs.length === 0) {
+          container.innerHTML = "<h5>No Jobs Found</h5>";
+          return;
+        }
+
+        container.innerHTML = `
+      <h5>All Jobs</h5>
+      <table class="table table-bordered">
+        <tr>
+          <th>ID</th>
+          <th>Title</th>
+          <th>Company</th>
+          <th>Recruiter</th>
+          <th>Action</th>
+        </tr>
+        ${jobs.map(job => `
+          <tr>
+            <td>${job.id}</td>
+            <td>${job.title}</td>
+            <td>${job.company}</td>
+            <td>${job.recruiter_name || "N/A"}</td>
+            <td>
+              <button class="btn btn-danger btn-sm"
+                onclick="deleteJob(${job.id})">
+                Delete
+              </button>
+            </td>
+          </tr>
+        `).join("")}
+      </table>
+    `;
+
+      } catch (err) {
+        container.innerHTML = "<h5>Server Error ❌</h5>";
+      }
+
+    }
+    async function deleteJob(id) {
+
+      if (!confirm("Delete this job?")) return;
+
+      await fetch(`http://localhost:3000/admin/delete-job/${id}`, {
+        method: "DELETE"
+      });
+
+      alert("Job deleted successfully");
+
+      loadJobs();
+    }
+    async function loadReport() {
+
+      const container = document.getElementById("adminResultArea");
+      container.style.display = "block";
+
+      try {
+
+        const response = await fetch("http://localhost:3000/admin/report");
+        const report = await response.json();
+
+        container.innerHTML = `
+      <h5>System Reports</h5>
+
+      <div class="row">
+
+        <div class="col-md-3">
+          <div class="card p-3 text-center">
+            <h6>Total Users</h6>
+            <h3>${report.totalUsers}</h3>
+          </div>
+        </div>
+
+        <div class="col-md-3">
+          <div class="card p-3 text-center">
+            <h6>Total Employers</h6>
+            <h3>${report.totalEmployers}</h3>
+          </div>
+        </div>
+
+        <div class="col-md-3">
+          <div class="card p-3 text-center">
+            <h6>Total Jobs</h6>
+            <h3>${report.totalJobs}</h3>
+          </div>
+        </div>
+
+        <div class="col-md-3">
+          <div class="card p-3 text-center">
+            <h6>Total Applications</h6>
+            <h3>${report.totalApplications}</h3>
+          </div>
+        </div>
+
+      </div>
+    `;
+
+      } catch (err) {
+        container.innerHTML = "<h5>Server Error ❌</h5>";
+      }
+
+    }
+
+
+  </script>
+
+</body>
+
+</html>
